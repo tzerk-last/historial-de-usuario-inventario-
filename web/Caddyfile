@@ -1,0 +1,25 @@
+# SITE_ADDRESS viene de docker-compose (.env):
+#   ":80"                    -> solo HTTP (pruebas en el computador)
+#   "inventario.midominio.co" -> HTTPS automático con Let's Encrypt (necesario para la cámara en el celular)
+{$SITE_ADDRESS::80} {
+	root * /srv
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+	}
+
+	@estaticos path /_next/static/*
+	header @estaticos Cache-Control "public, max-age=31536000, immutable"
+
+	try_files {path} {path}/index.html {path}.html
+	file_server
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

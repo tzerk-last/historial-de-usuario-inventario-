@@ -1,0 +1,20 @@
+# Mock del sistema de inventario (solo frontend, datos en el navegador).
+# Uso:  docker compose up -d --build   ->  http://localhost
+services:
+  web:
+    build: ./web
+    image: inventario-mock-web
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

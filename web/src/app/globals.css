@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tinta: #14201d;
+  --color-papel: #f6f4ef;
+  --color-marca: #0f5c4d;
+  --color-marca-claro: #e3efe9;
+  --color-acento: #e8a33d;
+  --color-linea: #e4e0d6;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, monospace;
+}
+
+html,
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Inputs cómodos en celular: 16px evita el zoom automático de iOS. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100;
+}
+@layer components {
+.campo {
+  @apply w-full rounded-xl border border-linea bg-white px-3.5 py-3 outline-none transition focus:border-marca focus:ring-2 focus:ring-marca/20;
+}
+
+.etiqueta {
+  @apply mb-1.5 block text-[13px] font-medium text-tinta/70;
+}
+
+.tarjeta {
+  @apply rounded-2xl border border-linea bg-white;
+}
+
+.btn-primario {
+  @apply btn bg-marca text-white hover:bg-marca/90;
+}
+.btn-secundario {
+  @apply btn border border-linea bg-white text-tinta hover:bg-papel;
+}
+.btn-peligro {
+  @apply btn bg-red-700 text-white hover:bg-red-800;
+}
+
+}
+
+.pb-nav {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+@media print {
+  .pb-nav {
+    padding-bottom: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: white !important;
+  }
+}
+
+/* Sin márgenes de impresora: cada documento define los suyos. */
+@page {
+  size: letter;
+  margin: 0;
+}
+
+@media print {
+  .factura-marco {
+    height: auto !important;
+    margin: 0 !important;
+  }
+  .factura-hoja {
+    transform: none !important;
+    box-shadow: none !important;
+    height: 279mm !important;
+    min-height: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .factura-hoja > div:last-child {
+    min-height: 0 !important;
+    height: 100%;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
